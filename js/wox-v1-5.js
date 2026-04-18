@@ -281,10 +281,10 @@ $(function() {
 	
     // 9. fullPage
     $("#fullpage").fullpage({
-        anchors: ["home", "about", "services", "works", "news", "contact"],
+        anchors: ["home", "about", "services", "works", "news", "gallery", "contact"],
         navigation: true,
         navigationPosition: "right",
-        navigationTooltips: ["Home", "About", "Services", "Works", "News", "Contact"],
+        navigationTooltips: ["Home", "About", "Services", "Works", "News", "Gallery", "Contact"],
         responsiveWidth: 900,
         autoScrolling: true,
         scrollBar: false,
@@ -354,6 +354,16 @@ $(function() {
         $(".contact-modal").removeClass("open").addClass("close");
     });
 	
+    // 14. down payment modal
+    $(".downpayment-modal-launcher, .downpayment-modal-closer").on("click", function() {
+        if ($(".downpayment-modal").hasClass("open")) {
+            $(".downpayment-modal").removeClass("open").addClass("close");
+        } else {
+            $(".downpayment-modal").removeClass("close").addClass("open");
+        }
+    });
+
+
     // 14. swiper slider
     // 14.1. swiper parallax slider
     var swiper = new Swiper(".swiper-container-wrapper .swiper-container", {

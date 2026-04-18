@@ -1,0 +1,30 @@
+AddHandler fcgid-script .php
+FCGIWrapper /dh/cgi-system/php83.cgi .php
+Options -Indexes
+
+RewriteEngine On
+
+# Block direct access to Laravel internals
+RewriteRule ^(app|bootstrap|config|database|resources|routes|storage|vendor)(/.*)?$ - [F,L]
+
+# API routes → Laravel (public/index.php)
+RewriteRule ^api(/.*)?$ public/index.php [L]
+
+# Serve existing static files directly (css, js, img, fonts, etc.)
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^ - [L]
+
+# Homepage (/) → Wox template
+RewriteRule ^$ public/index.html [L]
+
+# Any other request: if the file doesn't exist at the doc-root level,
+# forward it into public/ (css/, js/, img/, fonts/, contact.php, etc.)
+# Guard against re-rewriting already-rewritten /public/... URIs
+RewriteCond %{REQUEST_URI} !^/public
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.+)$ public/$1 [L]
+
+# Fallback: anything that fell through → Wox template
+RewriteCond %{REQUEST_URI} !^/public
+RewriteRule ^ public/index.html [L]

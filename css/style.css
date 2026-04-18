@@ -4264,3 +4264,13 @@ letter-spacing: 0.05em;
 .skillbar-bar {
 height: 1px;
 }
+/* Downpayment Modal overrides based on Contact Modal */
+.downpayment-modal-wrapper { position: relative; width: 90%; margin: 0 auto; }
+.downpayment-modal { position: absolute; width: 50%; height: 100%; top: 0; right: 0; bottom: 0; left: 0; box-sizing: border-box; visibility: hidden; border: none; background: #fff; opacity: 0; transform: scale(0.75); transition: all 1s ease; overflow-x: hidden; overflow-y: auto; z-index: 1005; }
+.downpayment-modal.close { visibility: hidden; opacity: 0; }
+.downpayment-modal.open { visibility: visible; opacity: 1; transform: scale(1); width: 50%; height: 100%; top: 0; right: 0; bottom: 0; left: 0; }
+@media only screen and (max-width: 768px) {
+  .downpayment-modal, .downpayment-modal.open { width: 100%; height: 100vh; }
+}
+.downpayment-modal-closer { position: relative; width: 50px; height: auto; margin: 43px auto 0 auto; font-size: 20px; text-align: center; color: #111; cursor: pointer; }
+.downpayment-modal-launcher-wrapper a, .downpayment-modal-launcher-wrapper a:hover { text-decoration: none; }

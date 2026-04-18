@@ -1,4 +1,4 @@
-﻿<?php
+<?php
 
 $myemail = 'Joelpaul47@gmail.com';
 
